@@ -1,0 +1,583 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UpvotePulse Reddit Public Data API (Phase 0 Preview)",
+    "version": "0.1.0-preview",
+    "summary": "Planned read-only REST contract for public Reddit posts, comments, search, profiles, and monitoring.",
+    "description": "Pre-launch OpenAPI 3.1 preview specification. All endpoints are read-only for publicly visible content and carry zero write, voting, or moderation capabilities. UpvotePulse is unaffiliated with Reddit, Inc.",
+    "contact": {
+      "name": "UpvotePulse Support",
+      "email": "support@upvotepulse.com",
+      "url": "https://upvotepulse.com/about/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.upvotepulse.com",
+      "description": "Planned Phase 1 Production Gateway"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Supply your planned UPVOTEPULSE_API_KEY token in the Authorization header."
+      }
+    },
+    "schemas": {
+      "MetaEnvelope": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "cache_status": {
+            "type": "string",
+            "enum": [
+              "hit",
+              "miss"
+            ]
+          },
+          "credits_charged": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "cache_status",
+          "credits_charged"
+        ]
+      },
+      "RedditPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "1h9abc2"
+          },
+          "fullname": {
+            "type": "string",
+            "example": "t3_1h9abc2"
+          },
+          "subreddit": {
+            "type": "string",
+            "example": "saas"
+          },
+          "title": {
+            "type": "string"
+          },
+          "selftext": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "num_comments": {
+            "type": "integer"
+          },
+          "permalink": {
+            "type": "string",
+            "format": "uri"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "created_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "subreddit",
+          "title",
+          "permalink",
+          "created_utc"
+        ]
+      },
+      "RedditComment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "post_id": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "author": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "created_utc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "post_id",
+          "body",
+          "created_utc"
+        ]
+      },
+      "MonitorRuleInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "subreddit",
+              "search"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "webhook_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "json",
+              "atom"
+            ],
+            "default": "json"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "target"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/v1/reddit/subreddit/posts": {
+      "get": {
+        "operationId": "listSubredditPosts",
+        "summary": "List public posts in a subreddit",
+        "parameters": [
+          {
+            "name": "subreddit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hot",
+                "new",
+                "top",
+                "rising"
+              ],
+              "default": "new"
+            }
+          },
+          {
+            "name": "time",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "year",
+                "all"
+              ],
+              "default": "day"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized public post list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RedditPost"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/MetaEnvelope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Bearer token ($0 billed)"
+          },
+          "404": {
+            "description": "Subreddit not found or private ($0 billed)"
+          }
+        }
+      }
+    },
+    "/v1/reddit/post": {
+      "get": {
+        "operationId": "getPostById",
+        "summary": "Fetch a single public Reddit post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Single post snapshot"
+          },
+          "404": {
+            "description": "Post unavailable ($0 billed)"
+          }
+        }
+      }
+    },
+    "/v1/reddit/post/comments": {
+      "get": {
+        "operationId": "listPostComments",
+        "summary": "Fetch nested public comment tree for a post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "best",
+                "top",
+                "new",
+                "controversial"
+              ],
+              "default": "top"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8,
+              "default": 4
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comment tree envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RedditComment"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/MetaEnvelope"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/reddit/search": {
+      "get": {
+        "operationId": "searchPublicPosts",
+        "summary": "Search public posts globally or inside one subreddit",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          {
+            "name": "subreddit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relevance",
+                "new",
+                "top",
+                "comments"
+              ],
+              "default": "new"
+            }
+          },
+          {
+            "name": "time",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "year",
+                "all"
+              ],
+              "default": "week"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results envelope (fair empty returns charge $0)"
+          }
+        }
+      }
+    },
+    "/v1/reddit/user/overview": {
+      "get": {
+        "operationId": "getUserOverview",
+        "summary": "Fetch public profile metadata snapshot",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public profile snapshot"
+          },
+          "404": {
+            "description": "Account unavailable ($0 billed)"
+          }
+        }
+      }
+    },
+    "/v1/reddit/user/posts": {
+      "get": {
+        "operationId": "listUserPublicPosts",
+        "summary": "List recent public posts or comments for an author",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "submitted",
+                "comments",
+                "overview"
+              ],
+              "default": "submitted"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "new",
+                "top"
+              ],
+              "default": "new"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Author public activity list"
+          }
+        }
+      }
+    },
+    "/v1/reddit/monitors": {
+      "post": {
+        "operationId": "createMonitorRule",
+        "summary": "Create a planned RSS-to-Webhook or private Atom monitor rule",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonitorRuleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Monitor rule scheduled"
+          },
+          "400": {
+            "description": "Invalid monitor payload ($0 billed)"
+          }
+        }
+      }
+    }
+  }
+}

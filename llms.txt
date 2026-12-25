@@ -1,0 +1,35 @@
+# UpvotePulse
+
+> Independent read-only Reddit public data and monitoring API (Phase 0 pre-launch). Provides a free browser-based RSS/.json migration checker, OpenAPI 3.1 contract preview, Streamable HTTP MCP guide, and transparent planned credit-pack pricing ahead of Reddit's March 2027 public Data API cutoff.
+
+- Canonical site: https://upvotepulse.com/
+- Contact: support@upvotepulse.com
+- Security: security@upvotepulse.com
+- Planned API base: https://api.upvotepulse.com
+- Planned MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`)
+- Environment variable: `UPVOTEPULSE_API_KEY`
+- GitHub organization (public specs/docs): https://github.com/upvotepulse
+- Non-affiliation: UpvotePulse is an independent read-only data service unaffiliated with Reddit, Inc.
+
+## Primary Pages
+- [Home](https://upvotepulse.com/): Phase 0 overview, Reddit 2026–2027 cutoff timeline, comparison table, and waitlist.
+- [RSS Migration Checker & Cost Calculator](https://upvotepulse.com/tools/rss-migration-checker/): Free browser tool converting retired .rss/.json URLs to REST/MCP calls and modeling monthly spend vs $0.24/1K official benchmark.
+- [REST API Docs](https://upvotepulse.com/docs/): Planned read-only endpoints, cURL/TypeScript/Python snippets, error-billing semantics.
+- [OpenAPI 3.1 Spec](https://upvotepulse.com/openapi.json): Machine-readable API contract preview.
+- [MCP Server Guide](https://upvotepulse.com/mcp/): Streamable HTTP setup snippets for Claude Code, Cursor, Codex, and n8n.
+- [Planned Pricing](https://upvotepulse.com/pricing/): $1 = 100,000 non-expiring credits, 50% warm-cache discount, $0 on 4xx/5xx/empty, optional L2 monitor plans.
+- [About & Principles](https://upvotepulse.com/about/): Strictly read-only scope and contact channels.
+
+## Comparisons & Migration Guides
+- [Reddit RSS Shutdown 2026 Guide](https://upvotepulse.com/guides/reddit-rss-shutdown-2026/): Verified Nov 13, 2026 RSS retirement and Mar 2027 Data API cutoff checklist.
+- [vs Official Reddit Data API](https://upvotepulse.com/compare/reddit-official-api/): Enterprise license benchmarks vs planned PAYG.
+- [GummySearch Alternative](https://upvotepulse.com/compare/gummysearch-alternative/): Rebuilding public Reddit research after Nov 30, 2026 wind-down.
+- [vs Apify Store Actors](https://upvotepulse.com/compare/apify/): Synchronous REST credits vs asynchronous actor runs.
+
+## Machine Discovery
+- API Catalog (RFC 9727): https://upvotepulse.com/.well-known/api-catalog
+- MCP Server Card: https://upvotepulse.com/.well-known/mcp/server-card.json
+- OpenAPI 3.1 Spec: https://upvotepulse.com/openapi.json
+- Full markdown bundle: https://upvotepulse.com/llms-full.txt
+- Sitemap: https://upvotepulse.com/sitemap.xml
+- Robots policy: https://upvotepulse.com/robots.txt
