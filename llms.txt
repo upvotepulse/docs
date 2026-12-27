@@ -1,30 +1,40 @@
 # UpvotePulse
 
-> Independent read-only Reddit public data and monitoring API (Phase 0 pre-launch). Provides a free browser-based RSS/.json migration checker, OpenAPI 3.1 contract preview, Streamable HTTP MCP guide, and transparent planned credit-pack pricing ahead of Reddit's March 2027 public Data API cutoff.
+> Independent read-only Reddit public data and monitoring API. Offers a recurring Free Developer tier (12,500 credits and 50 requests per month, no card), delivered-page REST endpoints under tariff 2026-12-v2 (250/350 cr listings, 300 cr search, 400/450 cr comments, 250 cr post/overview; exact 50% off warm cache), non-expiring PAYG packs ($10 Starter, $50 Builder +10%, $250 Scale +15%), 3-tier Managed Reddit Monitors ($19 Feed, $49 Signal, $99 Desk; Monthly & Annual $190/$490/$990 open under 30-seat cap), a hosted Streamable HTTP MCP server (requires UPVOTEPULSE_API_KEY Bearer), and accountless Base USDC x402 on the 6 REST GET endpoints ($0.005 standard / $0.006 comments, $0 empty/error).
 
 - Canonical site: https://upvotepulse.com/
 - Contact: support@upvotepulse.com
 - Security: security@upvotepulse.com
-- Planned API base: https://api.upvotepulse.com
-- Planned MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`)
+- API base: https://upvotepulse.com
+- MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`; requires `UPVOTEPULSE_API_KEY` Bearer token and shares the account credit wallet)
 - Environment variable: `UPVOTEPULSE_API_KEY`
 - GitHub organization (public specs/docs): https://github.com/upvotepulse
+- Billing rails: Whop (Card / Apple Pay), Waffo, NOWPayments (crypto with +5%/+2%/+2% credit pack bonus), and optional accountless x402 Base Mainnet USDC on the 6 REST GET endpoints ($0.005 standard / $0.006 comments; $0 settled on 4xx/5xx/empty)
+- Pricing JSON: https://upvotepulse.com/api/pricing
+- Last verified: 2026-12-27
 - Non-affiliation: UpvotePulse is an independent read-only data service unaffiliated with Reddit, Inc.
 
 ## Primary Pages
-- [Home](https://upvotepulse.com/): Phase 0 overview, Reddit 2026–2027 cutoff timeline, comparison table, and waitlist.
-- [RSS Migration Checker & Cost Calculator](https://upvotepulse.com/tools/rss-migration-checker/): Free browser tool converting retired .rss/.json URLs to REST/MCP calls and modeling monthly spend vs $0.24/1K official benchmark.
-- [REST API Docs](https://upvotepulse.com/docs/): Planned read-only endpoints, cURL/TypeScript/Python snippets, error-billing semantics.
-- [OpenAPI 3.1 Spec](https://upvotepulse.com/openapi.json): Machine-readable API contract preview.
-- [MCP Server Guide](https://upvotepulse.com/mcp/): Streamable HTTP setup snippets for Claude Code, Cursor, Codex, and n8n.
-- [Planned Pricing](https://upvotepulse.com/pricing/): $1 = 100,000 non-expiring credits, 50% warm-cache discount, $0 on 4xx/5xx/empty, optional L2 monitor plans.
+- [Home](https://upvotepulse.com/): Overview, Reddit 2026-2027 cutoff timeline, and comparison summary.
+- [RSS Migration Checker & Cost Calculator](https://upvotepulse.com/tools/rss-migration-checker/): Free browser tool converting legacy .rss/.json URLs to REST/MCP calls.
+- [REST API Docs](https://upvotepulse.com/docs/): Read-only endpoints, delivered-page tariff 2026-12-v2, snippets, and $0 error-billing semantics.
+- [OpenAPI 3.1 Spec](https://upvotepulse.com/openapi.json): Machine-readable API contract.
+- [MCP Server Guide](https://upvotepulse.com/mcp/): Streamable HTTP setup snippets (UPVOTEPULSE_API_KEY Bearer) for Claude Code, Cursor, Codex, and n8n.
+- [Pricing](https://upvotepulse.com/pricing/): Recurring Free Developer tier, delivered-page bands (250–450 cr), non-expiring packs ($10/$50 +10%/$250 +15%), x402 REST GET ($0.005/$0.006), and $19/$49/$99 Reddit Monitor plans (Monthly & Annual open under 30-seat cap).
+- [API Status & Live Probes](https://upvotepulse.com/status/): Live synthetic probe health and latency snapshots across read-only REST endpoints.
 - [About & Principles](https://upvotepulse.com/about/): Strictly read-only scope and contact channels.
+- [Terms of Service](https://upvotepulse.com/terms/): Commercial terms, tariff versioning (2026-12-v2, 30-day notice), QPS validity, free tier rules, subscriptions, refunds, and acceptable use.
+- [Privacy Policy](https://upvotepulse.com/privacy/): Data handling, credential encryption, retention, cookies, and deletion requests.
 
 ## Comparisons & Migration Guides
 - [Reddit RSS Shutdown 2026 Guide](https://upvotepulse.com/guides/reddit-rss-shutdown-2026/): Verified Nov 13, 2026 RSS retirement and Mar 2027 Data API cutoff checklist.
-- [vs Official Reddit Data API](https://upvotepulse.com/compare/reddit-official-api/): Enterprise license benchmarks vs planned PAYG.
-- [GummySearch Alternative](https://upvotepulse.com/compare/gummysearch-alternative/): Rebuilding public Reddit research after Nov 30, 2026 wind-down.
-- [vs Apify Store Actors](https://upvotepulse.com/compare/apify/): Synchronous REST credits vs asynchronous actor runs.
+- [vs Official Reddit Data API](https://upvotepulse.com/compare/reddit-official-api/): Enterprise license benchmarks ($0.24/1K API requests) alongside self-serve PAYG.
+- [GummySearch Alternative](https://upvotepulse.com/compare/gummysearch-alternative/): Rebuilding public Reddit research after the Nov 30, 2026 wind-down.
+- [vs Apify Store Actors](https://upvotepulse.com/compare/apify/): Synchronous delivered-page REST credits ($0.030–$0.100/1K posts) alongside Apify Dec 2026 actor pricing.
+- [vs ScrapeCreators](https://upvotepulse.com/compare/scrapecreators/): Normalized per-1K request & per-1K post rates, $10 entry pack, and managed Reddit monitors alongside multi-platform packs.
+- [F5Bot Alternative](https://upvotepulse.com/compare/f5bot/): Feed ($19), Signal ($49 webhooks/5 chat links), and Desk ($99) alongside F5Bot Gold ($49.99) and Platinum ($214.99).
+- [Syften Alternative](https://upvotepulse.com/compare/syften/): Feed/Signal/Desk monitors + bundled REST lookups alongside Syften Entry, Standard, and PRO tiers.
+- [Octolens Alternative](https://upvotepulse.com/compare/octolens/): Monthly/annual Reddit alerts and MCP alongside multi-channel social listening suites.
 
 ## Machine Discovery
 - API Catalog (RFC 9727): https://upvotepulse.com/.well-known/api-catalog

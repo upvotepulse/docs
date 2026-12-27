@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0",
-  "status": "pre-launch",
+  "status": "active",
   "namespace": "com.upvotepulse",
   "serverInfo": {
-    "name": "UpvotePulse",
+    "name": "com.upvotepulse/mcp",
     "title": "UpvotePulse Reddit Public Data MCP",
-    "version": "0.1.0-preview",
-    "description": "Planned read-only Streamable HTTP MCP server for public Reddit posts, nested comment trees, keyword searches, author snapshots, and RSS-replacement monitor events. Unaffiliated with Reddit, Inc.",
+    "version": "1.0.0",
+    "description": "Read-only Streamable HTTP MCP server exposing seven typed tools for public Reddit posts, single-post details, nested comment trees, keyword searches, author snapshots, author activity, and saved monitor events. Requires an UPVOTEPULSE_API_KEY Bearer token (mcp:invoke + reddit:read scopes for the six Reddit read tools; mcp:invoke plus an active Signal or Desk Monitor plan for list_monitor_events) and shares the account credit wallet (accountless Base Mainnet USDC x402 applies to the six read-only REST GET endpoints). Unaffiliated with Reddit, Inc.",
     "homepage": "https://upvotepulse.com/mcp/",
     "documentation": "https://upvotepulse.com/docs/",
     "openApi": "https://upvotepulse.com/openapi.json",
@@ -21,44 +21,98 @@
   },
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://upvotepulse.com/mcp"
+    "endpoint": "https://upvotepulse.com/mcp",
+    "alternateEndpoint": "https://upvotepulse.com/api/mcp"
   },
   "authentication": {
     "type": "bearer",
     "header": "Authorization",
     "scheme": "Bearer",
-    "envVar": "UPVOTEPULSE_API_KEY"
+    "envVar": "UPVOTEPULSE_API_KEY",
+    "requiredScopes": [
+      "mcp:invoke"
+    ],
+    "toolScopes": {
+      "redditReadTools": [
+        "mcp:invoke",
+        "reddit:read"
+      ],
+      "list_monitor_events": [
+        "mcp:invoke"
+      ]
+    },
+    "scopeNotes": "The six Reddit read tools require mcp:invoke and reddit:read scopes; list_monitor_events requires mcp:invoke and an active Signal or Desk Monitor plan."
   },
   "tools": [
     {
       "name": "get_subreddit_posts",
       "description": "Fetch hot, new, top, or rising public posts from a subreddit.",
       "mappedEndpoint": "GET /v1/reddit/subreddit/posts",
-      "parametersSummary": "subreddit, sort?, time?, limit?, after?"
+      "parametersSummary": "subreddit, sort?, time?, limit?, after?",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
     },
     {
       "name": "get_post_comments",
       "description": "Retrieve a public discussion thread with parent_id tree structure.",
       "mappedEndpoint": "GET /v1/reddit/post/comments",
-      "parametersSummary": "id, sort?, depth?, limit?, cursor?"
+      "parametersSummary": "id, sort?, depth?, limit?",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
     },
     {
       "name": "search_reddit_posts",
       "description": "Track brand mentions, questions, and topic velocity across public Reddit.",
       "mappedEndpoint": "GET /v1/reddit/search",
-      "parametersSummary": "q, subreddit?, sort?, time?, limit?, after?"
+      "parametersSummary": "q, subreddit?, sort?, time?, limit?, after?",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
     },
     {
       "name": "get_user_overview",
       "description": "Inspect publicly visible author metadata (karma, created_utc, flags).",
       "mappedEndpoint": "GET /v1/reddit/user/overview",
-      "parametersSummary": "username"
+      "parametersSummary": "username",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
     },
     {
       "name": "list_monitor_events",
       "description": "Read deduplicated matches emitted by saved keyword or subreddit monitors.",
       "mappedEndpoint": "GET /v1/reddit/monitors/events",
-      "parametersSummary": "monitor_id, since?, limit?"
+      "parametersSummary": "monitor_id?, since?, limit?, cursor?",
+      "requiredScopes": [
+        "mcp:invoke"
+      ],
+      "requiresMonitorPlan": "Signal or Desk"
+    },
+    {
+      "name": "get_post",
+      "description": "Fetch full public metadata and selftext for a single Reddit post by ID or URL.",
+      "mappedEndpoint": "GET /v1/reddit/post",
+      "parametersSummary": "id | url",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
+    },
+    {
+      "name": "get_user_posts",
+      "description": "Fetch recent public submissions or comments for a Reddit username.",
+      "mappedEndpoint": "GET /v1/reddit/user/posts",
+      "parametersSummary": "username, type?, sort?, limit?, after?",
+      "requiredScopes": [
+        "mcp:invoke",
+        "reddit:read"
+      ]
     }
   ]
 }
