@@ -1,12 +1,12 @@
 # UpvotePulse
 
-> Independent read-only Reddit public data and monitoring API. Offers a recurring Free Developer tier (12,500 credits and 50 requests per month, no card), delivered-page REST endpoints under tariff 2026-12-v2 (250/350 cr listings, 300 cr search, 400/450 cr comments, 250 cr post/overview; exact 50% off warm cache), non-expiring PAYG packs ($10 Starter, $50 Builder +10%, $250 Scale +15%), 3-tier Managed Reddit Monitors ($19 Feed, $49 Signal, $99 Desk; Monthly & Annual $190/$490/$990 open under 30-seat cap), a hosted Streamable HTTP MCP server (requires UPVOTEPULSE_API_KEY Bearer), and accountless Base USDC x402 on the 6 REST GET endpoints ($0.005 standard / $0.006 comments, $0 empty/error).
+> Independent read-only Reddit public data and monitoring API. Offers a recurring Free Developer tier (12,500 credits and 50 requests per month, no card), delivered-page REST endpoints under tariff 2026-12-v2 (250/350 cr listings, 300 cr search, 400/450 cr comments, 250 cr post/overview; exact 50% off warm cache), non-expiring PAYG packs ($10 Starter, $50 Builder +10%, $250 Scale +15%), 3-tier Managed Reddit Monitors ($19 Feed 5 polling slots Atom + 1 chat; $49 Signal 15 slots HMAC webhooks + 5 chat + MCP; $99 Desk 30 slots HMAC webhooks + 15 chat + export; slot weights 30m=1, 15m=2, 5m=6, 2m=15; Monthly & Annual open under 30-seat cap), a hosted 7-tool Streamable HTTP MCP server (requires UPVOTEPULSE_API_KEY Bearer with mcp:invoke + reddit:read scopes), and accountless Base USDC x402 on the 6 REST GET endpoints ($0.005 standard / $0.006 comments, $0 on all errors/empty).
 
 - Canonical site: https://upvotepulse.com/
 - Contact: support@upvotepulse.com
 - Security: security@upvotepulse.com
 - API base: https://upvotepulse.com
-- MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`; requires `UPVOTEPULSE_API_KEY` Bearer token and shares the account credit wallet)
+- MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`; 7 read-only tools; requires `UPVOTEPULSE_API_KEY` Bearer token with `mcp:invoke` + `reddit:read` scopes and shares the account credit wallet)
 - Environment variable: `UPVOTEPULSE_API_KEY`
 - GitHub organization (public specs/docs): https://github.com/upvotepulse
 - Billing rails: Whop (Card / Apple Pay), Waffo, NOWPayments (crypto with +5%/+2%/+2% credit pack bonus), and optional accountless x402 Base Mainnet USDC on the 6 REST GET endpoints ($0.005 standard / $0.006 comments; $0 settled on 4xx/5xx/empty)

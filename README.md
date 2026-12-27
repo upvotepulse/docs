@@ -39,6 +39,14 @@ Built for developer, research, and monitoring teams migrating off retired public
 - [Syften Alternative](https://upvotepulse.com/compare/syften/)
 - [Octolens Alternative](https://upvotepulse.com/compare/octolens/)
 
+## Official SDKs, MCP & Workflow Repositories
+
+- **Official MCP Registry**: `io.github.upvotepulse/upvotepulse-mcp` ([status](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.upvotepulse%2Fupvotepulse-mcp/versions/0.1.0)) · [GitHub](https://github.com/upvotepulse/upvotepulse-mcp) (includes `reddit-rss-migration` & `reddit-thread-research` Agent Skills)
+- **Go SDK (`pkg.go.dev`)**: [`github.com/upvotepulse/upvotepulse-go@v0.1.0`](https://pkg.go.dev/github.com/upvotepulse/upvotepulse-go@v0.1.0) · [GitHub](https://github.com/upvotepulse/upvotepulse-go)
+- **Python SDK & Colab Notebook**: [`upvotepulse/upvotepulse-python`](https://github.com/upvotepulse/upvotepulse-python) · [Open in Colab](https://colab.research.google.com/github/upvotepulse/upvotepulse-python/blob/main/notebooks/reddit_rss_migration_and_monitoring.ipynb)
+- **TypeScript / JS SDK (`jsr.json`)**: [`upvotepulse/upvotepulse-js`](https://github.com/upvotepulse/upvotepulse-js)
+- **n8n Community Node & Templates**: [`upvotepulse/n8n-nodes-upvotepulse`](https://github.com/upvotepulse/n8n-nodes-upvotepulse)
+
 ## Docs & Machine-Readable Specs in This Repository
 
 - [`openapi.json`](./openapi.json) — Live OpenAPI 3.1.0 contract synced from `https://upvotepulse.com/openapi.json`.
