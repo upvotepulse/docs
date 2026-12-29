@@ -15,10 +15,6 @@
     {
       "url": "https://upvotepulse.com",
       "description": "UpvotePulse Production API Gateway"
-    },
-    {
-      "url": "https://upvotepulse.com",
-      "description": "Same-Origin Gateway & Discovery Host"
     }
   ],
   "security": [

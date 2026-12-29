@@ -9,9 +9,9 @@
 - MCP endpoint: https://upvotepulse.com/mcp (namespace `com.upvotepulse`; 7 read-only tools; requires `UPVOTEPULSE_API_KEY` Bearer token with `mcp:invoke` + `reddit:read` scopes and shares the account credit wallet)
 - Environment variable: `UPVOTEPULSE_API_KEY`
 - GitHub organization (public specs/docs): https://github.com/upvotepulse
-- Billing rails: Whop (Card / Apple Pay), Waffo, NOWPayments (crypto with +5%/+2%/+2% credit pack bonus), and optional accountless x402 Base Mainnet USDC on the 6 REST GET endpoints ($0.005 standard / $0.006 comments; $0 settled on 4xx/5xx/empty)
+- Billing rails: Stripe & Whop (Card / Apple Pay), Waffo, NOWPayments (crypto with +5%/+2%/+2% credit pack bonus), and optional accountless x402 Base Mainnet USDC on the 6 REST GET endpoints ($0.005 standard / $0.006 comments; $0 settled on 4xx/5xx/empty)
 - Pricing JSON: https://upvotepulse.com/api/pricing
-- Last verified: 2026-12-27
+- Last verified: 2026-12-29
 - Non-affiliation: UpvotePulse is an independent read-only data service unaffiliated with Reddit, Inc.
 
 ## Primary Pages
@@ -27,7 +27,15 @@
 - [Privacy Policy](https://upvotepulse.com/privacy/): Data handling, credential encryption, retention, cookies, and deletion requests.
 
 ## Comparisons & Migration Guides
+- [All Migration Guides](https://upvotepulse.com/guides/): Index of all 6 Reddit RSS, Atom, webhook, PRAW, n8n, and x402 technical guides.
 - [Reddit RSS Shutdown 2026 Guide](https://upvotepulse.com/guides/reddit-rss-shutdown-2026/): Verified Nov 13, 2026 RSS retirement and Mar 2027 Data API cutoff checklist.
+- [Reddit RSS to Private Atom 1.0](https://upvotepulse.com/guides/reddit-rss-to-private-atom/): Setup guide for NetNewsWire, Inoreader, FreshRSS, and Feedbin.
+- [Reddit RSS to Slack, Discord & Webhooks](https://upvotepulse.com/guides/reddit-rss-to-slack-discord-webhook/): Chat alerts and HMAC-SHA256 verified webhooks with DLQ replay.
+- [Migrate PRAW & old.reddit .json (2027)](https://upvotepulse.com/guides/migrate-praw-and-reddit-json-2027/): PRAW endpoint mapping and official Go/Python/TypeScript SDK snippets.
+- [n8n Reddit Monitoring (MCP & Webhooks)](https://upvotepulse.com/guides/n8n-reddit-monitoring-mcp-webhook/): Community node, importable workflows, and Streamable HTTP MCP setup.
+- [Reddit API x402 Agent Payments](https://upvotepulse.com/guides/reddit-x402-agent-payments/): Accountless Base Mainnet USDC HTTP 402 flow across 6 GET endpoints ($0.005/$0.006, $0 errors/empties).
+- [SDKs, MCP Packages & Integrations](https://upvotepulse.com/docs/#integrations): Official Go, Python, TypeScript SDKs, Official MCP Registry listing, Agent Skills, Colab notebook, Dify plugin, and n8n node.
+- [All Comparisons](https://upvotepulse.com/compare/): Index of all 7 Reddit API and monitor comparisons.
 - [vs Official Reddit Data API](https://upvotepulse.com/compare/reddit-official-api/): Enterprise license benchmarks ($0.24/1K API requests) alongside self-serve PAYG.
 - [GummySearch Alternative](https://upvotepulse.com/compare/gummysearch-alternative/): Rebuilding public Reddit research after the Nov 30, 2026 wind-down.
 - [vs Apify Store Actors](https://upvotepulse.com/compare/apify/): Synchronous delivered-page REST credits ($0.030–$0.100/1K posts) alongside Apify Dec 2026 actor pricing.

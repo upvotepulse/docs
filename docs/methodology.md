@@ -2,7 +2,7 @@
 
 Canonical pages: [About](https://upvotepulse.com/about/) · [Pricing](https://upvotepulse.com/pricing/) · [Terms](https://upvotepulse.com/terms/) · [Privacy](https://upvotepulse.com/privacy/) · [Live Pricing JSON](https://upvotepulse.com/api/pricing)
 
-Last synced: `2026-12-27`
+Last synced: `2026-12-29`
 
 ## 1. Strictly Read-Only Scope
 

@@ -30,7 +30,14 @@ Built for developer, research, and monitoring teams migrating off retired public
 
 ## Comparisons & Migration Guides
 
+- [All Migration Guides](https://upvotepulse.com/guides/)
 - [Reddit RSS Shutdown 2026 Guide](https://upvotepulse.com/guides/reddit-rss-shutdown-2026/)
+- [Reddit RSS to Private Atom 1.0](https://upvotepulse.com/guides/reddit-rss-to-private-atom/)
+- [Reddit RSS to Slack, Discord & Webhooks](https://upvotepulse.com/guides/reddit-rss-to-slack-discord-webhook/)
+- [Migrate PRAW & old.reddit .json (2027)](https://upvotepulse.com/guides/migrate-praw-and-reddit-json-2027/)
+- [n8n Reddit Monitoring (MCP & Webhooks)](https://upvotepulse.com/guides/n8n-reddit-monitoring-mcp-webhook/)
+- [Reddit API x402 Agent Payments](https://upvotepulse.com/guides/reddit-x402-agent-payments/)
+- [All Comparisons](https://upvotepulse.com/compare/)
 - [vs Official Reddit Data API](https://upvotepulse.com/compare/reddit-official-api/)
 - [GummySearch Alternative](https://upvotepulse.com/compare/gummysearch-alternative/)
 - [vs Apify Store Actors](https://upvotepulse.com/compare/apify/)

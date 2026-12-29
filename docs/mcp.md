@@ -22,7 +22,7 @@ Live server card: [`../mcp/server-card.json`](../mcp/server-card.json) · <https
 | `search_reddit_posts` | `GET /v1/reddit/search` | `q`, `subreddit?`, `sort?`, `time?`, `limit?`, `after?` | `mcp:invoke`, `reddit:read` |
 | `get_user_overview` | `GET /v1/reddit/user/overview` | `username` | `mcp:invoke`, `reddit:read` |
 | `get_user_posts` | `GET /v1/reddit/user/posts` | `username`, `type?`, `sort?`, `limit?`, `after?` | `mcp:invoke`, `reddit:read` |
-| `list_monitor_events` | `GET /v1/reddit/monitors/events` | `monitor_id?`, `since?`, `limit?`, `cursor?` | `mcp:invoke` (+ Signal or Desk plan) |
+| `list_monitor_events` | `GET /v1/reddit/monitors/events` | `monitor_id?`, `since?`, `limit?`, `cursor?` (REST endpoint also accepts `format?`: `json \| jsonl \| csv` for Desk archive export) | `mcp:invoke` (+ Signal or Desk plan) |
 
 ## Client Configuration Examples
 
