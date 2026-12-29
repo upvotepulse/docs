@@ -54,6 +54,7 @@ Built for developer, research, and monitoring teams migrating off retired public
 - **TypeScript / JS SDK (`jsr.json`)**: [`upvotepulse/upvotepulse-js`](https://github.com/upvotepulse/upvotepulse-js)
 - **n8n Community Node & Templates**: [`upvotepulse/n8n-nodes-upvotepulse`](https://github.com/upvotepulse/n8n-nodes-upvotepulse)
 - **Dify Tool Plugin**: [`upvotepulse/dify-plugin-upvotepulse`](https://github.com/upvotepulse/dify-plugin-upvotepulse) (6 read-only Reddit tools via `UPVOTEPULSE_API_KEY`)
+- **RSS & Data API Migration Examples**: [`upvotepulse/reddit-rss-migration-examples`](https://github.com/upvotepulse/reddit-rss-migration-examples) (private Atom OPML generator, Node/Python HMAC webhook receivers, PRAW/`.json` migration script, MCP client configs, and n8n workflow)
 
 ## Community Directory Listings
 
