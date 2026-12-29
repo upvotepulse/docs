@@ -46,6 +46,11 @@ Built for developer, research, and monitoring teams migrating off retired public
 - **Python SDK & Colab Notebook**: [`upvotepulse/upvotepulse-python`](https://github.com/upvotepulse/upvotepulse-python) · [Open in Colab](https://colab.research.google.com/github/upvotepulse/upvotepulse-python/blob/main/notebooks/reddit_rss_migration_and_monitoring.ipynb)
 - **TypeScript / JS SDK (`jsr.json`)**: [`upvotepulse/upvotepulse-js`](https://github.com/upvotepulse/upvotepulse-js)
 - **n8n Community Node & Templates**: [`upvotepulse/n8n-nodes-upvotepulse`](https://github.com/upvotepulse/n8n-nodes-upvotepulse)
+- **Dify Tool Plugin**: [`upvotepulse/dify-plugin-upvotepulse`](https://github.com/upvotepulse/dify-plugin-upvotepulse) (6 read-only Reddit tools via `UPVOTEPULSE_API_KEY`)
+
+## Community Directory Listings
+
+- [MobileFirstLLC / social-media-hacker-list (`#reddit`)](https://github.com/MobileFirstLLC/social-media-hacker-list#reddit)
 
 ## Docs & Machine-Readable Specs in This Repository
 
